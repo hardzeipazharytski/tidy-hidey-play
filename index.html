@@ -91,10 +91,10 @@ document.querySelector('form').addEventListener('submit',async e=>{
  status(true,'Загружаем…')
  if(!bytes){
   try{
-   const response=await fetch('./play-5a378004e294423e.bin',{credentials:'omit',referrerPolicy:'no-referrer'})
+   const response=await fetch('./play-e3aa661e648537ae.bin',{credentials:'omit',referrerPolicy:'no-referrer'})
    if(!response.ok)throw Error()
    const data=await response.arrayBuffer()
-   if(data.byteLength!==2822144)throw Error()
+   if(data.byteLength!==2985173)throw Error()
    bytes=data
   }catch{failure('Не удалось загрузить игру. Проверь интернет и повтори.');return}
  }
