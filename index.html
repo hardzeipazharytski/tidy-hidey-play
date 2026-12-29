@@ -68,7 +68,7 @@ p:empty{display:none}
 <button id="eye" type="button" aria-label="Показать пароль" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M4 4L20 20"/></svg></button></div>
 <p role="alert" id="warn"></p><noscript>Включи JavaScript для запуска игры.</noscript>
 <button type="submit" id="play" disabled><svg width="20" height="22" viewBox="0 0 20 22"><path fill="currentColor" d="M1 4Q1 0 5 2L17 9Q20 11 17 13L5 20Q1 22 1 18Z"/></svg><span>Играть</span></button>
-<p class="demo-note">Чтобы сохранить прогресс, играй только в одной вкладке.<small>Tidy Hidey · 0.82</small></p>
+<p class="demo-note">Чтобы сохранить прогресс, играй только в одной вкладке.<small>Tidy Hidey · 0.82.1</small></p>
 </form>
 </main>
 <script>
@@ -94,10 +94,10 @@ document.querySelector('form').addEventListener('submit',async e=>{
  status(true,'Загружаем…')
  if(!bytes){
   try{
-   const response=await fetch('./play-3dec1ff5c8475546.bin',{credentials:'omit',referrerPolicy:'no-referrer'})
+   const response=await fetch('./play-1b164c37851a6521.bin',{credentials:'omit',referrerPolicy:'no-referrer'})
    if(!response.ok)throw Error()
    const data=await response.arrayBuffer()
-   if(data.byteLength!==18089931)throw Error()
+   if(data.byteLength!==18091713)throw Error()
    bytes=data
   }catch{failure('Не удалось загрузить игру. Проверь интернет и повтори.');return}
  }
