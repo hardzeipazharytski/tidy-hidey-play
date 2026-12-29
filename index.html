@@ -29,6 +29,8 @@ button:focus-visible{outline:3px solid #9a56ee;outline-offset:3px}
 #play:disabled{opacity:.75}
 p{margin:12px 0 0;font-size:14px;color:#b11943}
 p:empty{display:none}
+.demo-note{font-size:13px;font-weight:600;line-height:1.35;color:#78434d;margin:23px auto 0;max-width:31ch}
+.demo-note small{display:block;font-size:12px;letter-spacing:.04em;margin-top:6px;color:#86524b}
 @media(max-height:520px){.hero{display:none}form{padding-block:20px 24px}body{padding-block:14px}}
 </style>
 </head>
@@ -66,6 +68,7 @@ p:empty{display:none}
 <button id="eye" type="button" aria-label="Показать пароль" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M4 4L20 20"/></svg></button></div>
 <p role="alert" id="warn"></p><noscript>Включи JavaScript для запуска игры.</noscript>
 <button type="submit" id="play" disabled><svg width="20" height="22" viewBox="0 0 20 22"><path fill="currentColor" d="M1 4Q1 0 5 2L17 9Q20 11 17 13L5 20Q1 22 1 18Z"/></svg><span>Играть</span></button>
+<p class="demo-note">Чтобы сохранить прогресс, играй только в одной вкладке.<small>Tidy Hidey · 0.72</small></p>
 </form>
 </main>
 <script>
@@ -91,10 +94,10 @@ document.querySelector('form').addEventListener('submit',async e=>{
  status(true,'Загружаем…')
  if(!bytes){
   try{
-   const response=await fetch('./play-e3aa661e648537ae.bin',{credentials:'omit',referrerPolicy:'no-referrer'})
+   const response=await fetch('./play-c181c5441a508d98.bin',{credentials:'omit',referrerPolicy:'no-referrer'})
    if(!response.ok)throw Error()
    const data=await response.arrayBuffer()
-   if(data.byteLength!==2985173)throw Error()
+   if(data.byteLength!==18010028)throw Error()
    bytes=data
   }catch{failure('Не удалось загрузить игру. Проверь интернет и повтори.');return}
  }
